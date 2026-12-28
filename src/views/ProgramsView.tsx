@@ -148,7 +148,7 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({
   };
 
   return (
-    <div className="space-y-4 pb-6">
+    <div className="space-y-4 pt-3.5 pb-6">
       {/* Header Actions */}
       <div className="flex items-center justify-between gap-2">
         <div>
@@ -403,8 +403,8 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({
 
       {/* Program Day Editor Modal */}
       {editingDay && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4">
-          <div className="w-full max-w-lg bg-zinc-900 border border-zinc-800 rounded-t-3xl sm:rounded-2xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4 pt-safe">
+          <div className="w-full max-w-lg bg-zinc-900 border border-zinc-800 rounded-t-3xl sm:rounded-2xl max-h-[calc(100dvh-env(safe-area-inset-top)-1rem)] flex flex-col overflow-hidden shadow-2xl">
             <div className="flex items-center justify-between px-4 py-3.5 border-b border-zinc-800">
               <h3 className="font-semibold text-base text-zinc-100">Program Gününü Düzenle</h3>
               <button
@@ -705,7 +705,7 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({
               </div>
             </div>
 
-            <div className="p-4 border-t border-zinc-800 flex gap-2.5 bg-zinc-900">
+            <div className="p-4 pb-safe border-t border-zinc-800 flex gap-2.5 bg-zinc-900">
               <button
                 type="button"
                 onClick={() => setEditingDay(null)}
@@ -727,8 +727,8 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({
 
       {/* Templates Modal */}
       {templatesOpen && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4">
-          <div className="w-full max-w-lg bg-zinc-900 border border-zinc-800 rounded-t-3xl sm:rounded-2xl max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4 pt-safe">
+          <div className="w-full max-w-lg bg-zinc-900 border border-zinc-800 rounded-t-3xl sm:rounded-2xl max-h-[calc(100dvh-env(safe-area-inset-top)-1rem)] flex flex-col overflow-hidden shadow-2xl pb-safe">
             <div className="flex items-center justify-between px-4 py-3.5 border-b border-zinc-800">
               <div className="flex items-center gap-2">
                 <LayoutTemplate className="w-5 h-5 accent-text" />

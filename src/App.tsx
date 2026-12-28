@@ -455,28 +455,28 @@ export function App() {
   return (
     <div
       data-accent={state.settings.accentColor}
-      className="min-h-screen bg-zinc-950 text-zinc-50 flex flex-col"
+      className="h-[100dvh] bg-zinc-950 text-zinc-50 flex flex-col overflow-hidden"
     >
       {/* Top App Header */}
-      <header className="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-900">
+      <header className="shrink-0 z-40 bg-zinc-950/95 backdrop-blur-md border-b border-zinc-900 pt-safe">
         <div className="max-w-xl mx-auto px-3.5 h-14 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2.5 min-w-0">
             <img
               src={`${import.meta.env.BASE_URL}logo-mark.png`}
               alt="LiftForce"
               className="w-9 h-9 rounded-xl object-cover border border-zinc-800 shadow-sm shrink-0"
             />
-            <div>
-              <h1 className="text-sm font-extrabold tracking-wide text-zinc-50 leading-none uppercase">
+            <div className="min-w-0">
+              <h1 className="text-sm font-extrabold tracking-wide text-zinc-50 leading-none uppercase truncate">
                 LiftForce
               </h1>
-              <p className="text-[10px] text-zinc-400 tracking-wider uppercase mt-0.5">
+              <p className="text-[10px] text-zinc-400 tracking-wider uppercase mt-0.5 truncate">
                 Gym &amp; Weight Tracker
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             {!isOnline && (
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-[11px] font-semibold text-amber-300">
                 <WifiOff className="w-3 h-3" />
@@ -488,28 +488,32 @@ export function App() {
               <button
                 type="button"
                 onClick={() => setActiveTab('workout')}
-                className="px-2.5 py-1 rounded-full accent-soft-bg border text-[11px] font-semibold accent-text flex items-center gap-1.5"
+                className="px-2.5 py-2 rounded-xl accent-soft-bg border text-[11px] font-semibold accent-text flex items-center gap-1.5"
               >
                 <span className="w-1.5 h-1.5 rounded-full accent-bg animate-pulse" />
-                Antrenmana Dön
+                Dön
               </button>
             )}
 
             <button
               type="button"
               onClick={() => setSettingsOpen(true)}
-              className="p-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white"
+              className="min-h-[44px] px-3 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-200 hover:text-white active:scale-95 flex items-center gap-1.5 transition-transform"
               aria-label="Ayarlar ve Yedekleme"
               title="Ayarlar & Yedekleme"
             >
-              <Settings className="w-4 h-4" />
+              <Settings className="w-4 h-4 accent-text" />
+              <span className="text-xs font-semibold">Ayarlar</span>
             </button>
           </div>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 max-w-xl w-full mx-auto px-3 pt-4 pb-24">
+      <main
+        className="flex-1 overflow-y-auto overscroll-y-contain max-w-xl w-full mx-auto px-3 pb-8"
+        style={{ WebkitOverflowScrolling: 'touch' }}
+      >
         {activeTab === 'workout' && (
           <WorkoutView
             programs={state.programs}
@@ -608,7 +612,7 @@ export function App() {
 
       {/* Bottom Navigation Bar */}
       <nav
-        className="fixed bottom-0 inset-x-0 z-40 bg-zinc-950/95 backdrop-blur-md border-t border-zinc-900 pb-safe"
+        className="shrink-0 z-40 bg-zinc-950/95 backdrop-blur-md border-t border-zinc-900 pb-safe"
         aria-label="Ana Menü"
       >
         <div className="max-w-xl mx-auto grid grid-cols-4 h-16 px-2">

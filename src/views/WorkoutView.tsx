@@ -116,7 +116,7 @@ export const WorkoutView: React.FC<WorkoutViewProps> = ({
   // ==================== IDLE / START WORKOUT SCREEN ====================
   if (!activeDraft) {
     return (
-      <div className="space-y-5 pb-6">
+      <div className="space-y-5 pt-3.5 pb-6">
         {/* Today Banner */}
         <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-4 flex items-center justify-between gap-3">
           <div>
@@ -355,7 +355,7 @@ export const WorkoutView: React.FC<WorkoutViewProps> = ({
   return (
     <div className="space-y-4 pb-28">
       {/* Sticky Active HUD */}
-      <div className="sticky top-[57px] z-30 -mx-3 px-3 py-2.5 bg-zinc-950/95 backdrop-blur-md border-b border-zinc-800/80 space-y-2">
+      <div className="sticky top-0 z-30 -mx-3 px-3 py-2.5 bg-zinc-950/95 backdrop-blur-md border-b border-zinc-800/80 space-y-2">
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5">

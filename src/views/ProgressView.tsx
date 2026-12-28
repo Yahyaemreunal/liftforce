@@ -164,7 +164,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
   };
 
   return (
-    <div className="space-y-5 pb-6">
+    <div className="space-y-5 pt-3.5 pb-6">
       {/* Monthly Header + Stats */}
       <div className="flex items-center justify-between">
         <div>

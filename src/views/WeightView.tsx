@@ -147,7 +147,7 @@ export const WeightView: React.FC<WeightViewProps> = ({
   const reversedWeights = useMemo(() => [...analytics.sorted].reverse(), [analytics.sorted]);
 
   return (
-    <div className="space-y-5 pb-6">
+    <div className="space-y-5 pt-3.5 pb-6">
       {/* Header + Target Progress Card */}
       <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-4 space-y-3.5">
         <div className="flex items-start justify-between gap-2">
