@@ -355,7 +355,7 @@ export const WorkoutView: React.FC<WorkoutViewProps> = ({
   return (
     <div className="space-y-4 pb-28">
       {/* Sticky Active HUD */}
-      <div className="sticky top-0 z-30 -mx-3 px-3 py-2.5 bg-zinc-950/95 backdrop-blur-md border-b border-zinc-800/80 space-y-2">
+      <div className="sticky top-[calc(65px+env(safe-area-inset-top))] z-30 -mx-3 px-3 py-2.5 bg-zinc-950/95 backdrop-blur-md border-b border-zinc-800/80 space-y-2">
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5">

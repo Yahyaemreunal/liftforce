@@ -80,43 +80,6 @@ export function App() {
   const wakeLockRef = useRef(createWakeLockController());
   const [wakeLockActive, setWakeLockActive] = useState(false);
 
-  // iOS Standalone black-translucent fix: 100vh/inset-0 stops env(safe-area-inset-top) short of physical bottom
-  const safeTopProbeRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const measureStandaloneShell = () => {
-      const nav = window.navigator as Navigator & { standalone?: boolean };
-      if (!nav.standalone) {
-        document.documentElement.style.setProperty('--app-height', '100%');
-        return;
-      }
-      const safeTop = safeTopProbeRef.current?.getBoundingClientRect().height ?? 0;
-      const isLandscape = window.matchMedia('(orientation: landscape)').matches;
-      const physicalHeight = isLandscape
-        ? Math.min(window.screen.width, window.screen.height)
-        : Math.max(window.screen.width, window.screen.height);
-
-      if (safeTop > 0 && window.innerHeight < physicalHeight) {
-        const fullHeight = Math.min(physicalHeight, Math.round(window.innerHeight + safeTop));
-        document.documentElement.style.setProperty('--app-height', `${fullHeight}px`);
-      } else {
-        document.documentElement.style.setProperty('--app-height', '100%');
-      }
-    };
-
-    measureStandaloneShell();
-    const raf = window.requestAnimationFrame(measureStandaloneShell);
-    const timer = window.setTimeout(measureStandaloneShell, 120);
-    window.addEventListener('resize', measureStandaloneShell);
-    window.addEventListener('orientationchange', measureStandaloneShell);
-    return () => {
-      window.cancelAnimationFrame(raf);
-      window.clearTimeout(timer);
-      window.removeEventListener('resize', measureStandaloneShell);
-      window.removeEventListener('orientationchange', measureStandaloneShell);
-    };
-  }, []);
-
   // Persist to LocalStorage whenever state changes
   useEffect(() => {
     saveAppState(state);
@@ -492,15 +455,10 @@ export function App() {
   return (
     <div
       data-accent={state.settings.accentColor}
-      className="fixed top-0 inset-x-0 h-[var(--app-height)] bg-zinc-950 text-zinc-50 flex flex-col overflow-hidden"
+      className="min-h-screen bg-zinc-950 text-zinc-50 flex flex-col"
     >
-      <div
-        ref={safeTopProbeRef}
-        aria-hidden="true"
-        className="pt-safe fixed top-0 left-0 w-0 pointer-events-none opacity-0"
-      />
       {/* Top App Header */}
-      <header className="shrink-0 z-40 bg-zinc-950/95 backdrop-blur-md border-b border-zinc-900 pt-safe">
+      <header className="fixed top-0 inset-x-0 z-40 bg-zinc-950/95 backdrop-blur-md border-b border-zinc-900 pt-safe">
         <div className="max-w-xl mx-auto px-3.5 h-16 flex items-center justify-between gap-2">
           <div className="flex items-center gap-3 min-w-0">
             <img
@@ -552,10 +510,7 @@ export function App() {
       </header>
 
       {/* Main Content */}
-      <main
-        className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain max-w-xl w-full mx-auto px-3 pb-8"
-        style={{ WebkitOverflowScrolling: 'touch' }}
-      >
+      <main className="flex-1 max-w-xl w-full mx-auto px-3 pt-[calc(65px+env(safe-area-inset-top))] pb-[calc(5.25rem+env(safe-area-inset-bottom))]">
         {activeTab === 'workout' && (
           <WorkoutView
             programs={state.programs}
@@ -653,11 +608,12 @@ export function App() {
       />
 
       {/* Bottom Navigation Bar */}
+      {/* Bottom Navigation Bar */}
       <nav
-        className="shrink-0 z-40 bg-zinc-950/95 backdrop-blur-md border-t border-zinc-900 pb-safe"
+        className="fixed bottom-0 inset-x-0 z-40 bg-zinc-950/95 backdrop-blur-md border-t border-zinc-900 pb-safe"
         aria-label="Ana Menü"
       >
-        <div className="max-w-xl mx-auto grid grid-cols-4 h-14 px-2">
+        <div className="max-w-xl mx-auto grid grid-cols-4 h-16 px-2">
           {navItems.map((item) => {
             const active = activeTab === item.key;
             const showActiveDot = item.key === 'workout' && Boolean(state.activeDraft);

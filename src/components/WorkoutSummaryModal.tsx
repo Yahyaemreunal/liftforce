@@ -33,7 +33,7 @@ export const WorkoutSummaryModal: React.FC<WorkoutSummaryModalProps> = ({
   if (mode === 'confirm' && draftSummary) {
     const hasUnchecked = draftSummary.completedWorkingSets < draftSummary.totalWorkingSets;
     return (
-      <div className="fixed top-0 inset-x-0 h-[var(--app-height)] z-50 flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4 pt-safe">
+      <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4 pt-safe">
         <div className="w-full max-w-md bg-zinc-900 border border-zinc-800 rounded-t-3xl sm:rounded-2xl overflow-hidden shadow-2xl pb-safe">
           <div className="flex items-center justify-between px-4 py-3.5 border-b border-zinc-800">
             <h3 className="font-semibold text-base text-zinc-100">Antrenmanı Bitir</h3>
@@ -113,7 +113,7 @@ export const WorkoutSummaryModal: React.FC<WorkoutSummaryModalProps> = ({
     );
 
     return (
-      <div className="fixed top-0 inset-x-0 h-[var(--app-height)] z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4 pt-safe pb-safe">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4 pt-safe pb-safe">
         <div className="w-full max-w-md bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden shadow-2xl p-5 space-y-5">
           <div className="text-center space-y-2">
             <div className="w-14 h-14 rounded-2xl accent-soft-bg border mx-auto flex items-center justify-center">

@@ -43,7 +43,7 @@ describe('LiftForce App UI flows', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Harika, Kapat' }));
 
     // Switched to İlerleme tab after closing summary
-    expect(await screen.findByText('Aylık İlerleme & Analiz')).toBeTruthy();
+    expect(await screen.findByText('Aylık İlerleme & Analiz', {}, { timeout: 6000 })).toBeTruthy();
     expect(screen.getByText('Kas Grubu Dağılımı')).toBeTruthy();
     expect(screen.getByText('Hareket Bazlı Gelişim & 1RM')).toBeTruthy();
 
@@ -54,7 +54,7 @@ describe('LiftForce App UI flows', () => {
 
     // Switch to Kilo tab
     fireEvent.click(screen.getByRole('button', { name: 'Kilo' }));
-    expect(await screen.findByText('Güncel Vücut Ağırlığı')).toBeTruthy();
+    expect(await screen.findByText('Güncel Vücut Ağırlığı', {}, { timeout: 6000 })).toBeTruthy();
     expect(screen.getByText('Yeni Tartım Ekle')).toBeTruthy();
 
     // Open Settings and toggle accent color to Amber

@@ -2,7 +2,6 @@
 
 :root,
 [data-accent="emerald"] {
-  --app-height: 100%;
   --accent: #10b981;
   --accent-light: #34d399;
   --accent-dark: #059669;
@@ -22,13 +21,7 @@
 
 @layer base {
   html,
-  body,
-  #root {
-    height: 100%;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
+  body {
     background-color: #09090b;
     color: #fafafa;
     font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -105,5 +98,5 @@
 }
 
 .pb-safe {
-  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
 }
