@@ -455,23 +455,23 @@ export function App() {
   return (
     <div
       data-accent={state.settings.accentColor}
-      className="h-[100dvh] bg-zinc-950 text-zinc-50 flex flex-col overflow-hidden"
+      className="fixed inset-0 bg-zinc-950 text-zinc-50 flex flex-col overflow-hidden"
     >
       {/* Top App Header */}
       <header className="shrink-0 z-40 bg-zinc-950/95 backdrop-blur-md border-b border-zinc-900 pt-safe">
-        <div className="max-w-xl mx-auto px-3.5 h-14 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5 min-w-0">
+        <div className="max-w-xl mx-auto px-3.5 h-16 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-3 min-w-0">
             <img
               src={`${import.meta.env.BASE_URL}logo-mark.png`}
               alt="LiftForce"
-              className="w-9 h-9 rounded-xl object-cover border border-zinc-800 shadow-sm shrink-0"
+              className="w-11 h-11 rounded-xl object-contain bg-[#0a0b0d] border border-amber-500/25 shadow-[0_0_12px_rgba(249,115,22,0.18)] shrink-0"
             />
-            <div className="min-w-0">
-              <h1 className="text-sm font-extrabold tracking-wide text-zinc-50 leading-none uppercase truncate">
-                LiftForce
+            <div className="min-w-0" lang="en">
+              <h1 className="text-base font-extrabold tracking-wide text-zinc-50 leading-none truncate">
+                LIFTFORCE
               </h1>
-              <p className="text-[10px] text-zinc-400 tracking-wider uppercase mt-0.5 truncate">
-                Gym &amp; Weight Tracker
+              <p className="text-[10px] text-zinc-400 tracking-wider mt-1 truncate">
+                GYM &amp; WEIGHT TRACKER
               </p>
             </div>
           </div>
@@ -511,7 +511,7 @@ export function App() {
 
       {/* Main Content */}
       <main
-        className="flex-1 overflow-y-auto overscroll-y-contain max-w-xl w-full mx-auto px-3 pb-8"
+        className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain max-w-xl w-full mx-auto px-3 pb-8"
         style={{ WebkitOverflowScrolling: 'touch' }}
       >
         {activeTab === 'workout' && (

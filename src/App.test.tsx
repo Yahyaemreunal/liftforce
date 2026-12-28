@@ -16,7 +16,7 @@ describe('LiftForce App UI flows', () => {
     render(<App />);
 
     // Initial tab: Antrenman
-    expect(screen.getByText('LiftForce')).toBeTruthy();
+    expect(screen.getByText(/LiftForce/i)).toBeTruthy();
     expect(screen.getByText('Antrenman')).toBeTruthy();
     expect(screen.getByText('Programlar')).toBeTruthy();
     expect(screen.getByText('İlerleme')).toBeTruthy();
