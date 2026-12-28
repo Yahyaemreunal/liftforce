@@ -403,7 +403,7 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({
 
       {/* Program Day Editor Modal */}
       {editingDay && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4 pt-safe">
+        <div className="fixed top-0 inset-x-0 h-[var(--app-height)] z-50 flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4 pt-safe">
           <div className="w-full max-w-lg bg-zinc-900 border border-zinc-800 rounded-t-3xl sm:rounded-2xl max-h-[calc(100dvh-env(safe-area-inset-top)-1rem)] flex flex-col overflow-hidden shadow-2xl">
             <div className="flex items-center justify-between px-4 py-3.5 border-b border-zinc-800">
               <h3 className="font-semibold text-base text-zinc-100">Program Gününü Düzenle</h3>
@@ -727,7 +727,7 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({
 
       {/* Templates Modal */}
       {templatesOpen && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4 pt-safe">
+        <div className="fixed top-0 inset-x-0 h-[var(--app-height)] z-50 flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4 pt-safe">
           <div className="w-full max-w-lg bg-zinc-900 border border-zinc-800 rounded-t-3xl sm:rounded-2xl max-h-[calc(100dvh-env(safe-area-inset-top)-1rem)] flex flex-col overflow-hidden shadow-2xl pb-safe">
             <div className="flex items-center justify-between px-4 py-3.5 border-b border-zinc-800">
               <div className="flex items-center gap-2">

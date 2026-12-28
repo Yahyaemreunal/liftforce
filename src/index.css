@@ -2,6 +2,7 @@
 
 :root,
 [data-accent="emerald"] {
+  --app-height: 100%;
   --accent: #10b981;
   --accent-light: #34d399;
   --accent-dark: #059669;
@@ -41,6 +42,16 @@
   input,
   select {
     touch-action: manipulation;
+  }
+
+  input[type="date"] {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    appearance: none;
   }
 
   input[type="number"]::-webkit-inner-spin-button,

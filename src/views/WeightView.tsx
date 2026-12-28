@@ -266,7 +266,7 @@ export const WeightView: React.FC<WeightViewProps> = ({
       {/* Add / Edit Weight Form */}
       <form
         onSubmit={handleSubmitWeight}
-        className="rounded-2xl bg-zinc-900 border border-zinc-800 p-4 space-y-3"
+        className="rounded-2xl bg-zinc-900 border border-zinc-800 p-4 space-y-3 overflow-hidden"
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -292,17 +292,17 @@ export const WeightView: React.FC<WeightViewProps> = ({
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div>
+          <div className="min-w-0">
             <label className="text-[11px] text-zinc-400 block mb-1">Tarih</label>
             <input
               type="date"
               value={dateInput}
               onChange={(e) => setDateInput(e.target.value)}
-              className="w-full h-11 bg-zinc-950 border border-zinc-800 rounded-xl px-3 text-sm text-zinc-100 focus:outline-none focus:border-zinc-600"
+              className="block w-full min-w-0 max-w-full box-border appearance-none h-11 bg-zinc-950 border border-zinc-800 rounded-xl px-3 text-sm text-zinc-100 text-left focus:outline-none focus:border-zinc-600"
             />
           </div>
 
-          <div>
+          <div className="min-w-0">
             <label className="text-[11px] text-zinc-400 block mb-1">Kilo (kg)</label>
             <div className="flex items-center h-11 bg-zinc-950 border border-zinc-800 rounded-xl overflow-hidden">
               <button
@@ -338,7 +338,7 @@ export const WeightView: React.FC<WeightViewProps> = ({
             value={noteInput}
             onChange={(e) => setNoteInput(e.target.value)}
             placeholder="Not (örn. sabah aç karnına)..."
-            className="flex-1 bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2.5 text-xs text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-zinc-600"
+            className="flex-1 min-w-0 bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2.5 text-xs text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-zinc-600"
           />
           <button
             type="submit"
@@ -550,15 +550,15 @@ export const WeightView: React.FC<WeightViewProps> = ({
 
         {showMeasurements && (
           <div className="pt-2 border-t border-zinc-800 space-y-3">
-            <form onSubmit={handleSubmitMeasurement} className="space-y-2.5">
+            <form onSubmit={handleSubmitMeasurement} className="space-y-2.5 overflow-hidden">
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                <div>
+                <div className="min-w-0">
                   <label className="text-[10px] text-zinc-400 block mb-1">Tarih</label>
                   <input
                     type="date"
                     value={measDate}
                     onChange={(e) => setMeasDate(e.target.value)}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-2.5 py-2 text-xs text-zinc-100"
+                    className="block w-full min-w-0 max-w-full box-border appearance-none bg-zinc-950 border border-zinc-800 rounded-lg px-2.5 py-2 text-xs text-zinc-100 text-left"
                   />
                 </div>
                 <div>

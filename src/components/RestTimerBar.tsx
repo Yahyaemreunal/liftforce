@@ -27,7 +27,7 @@ export const RestTimerBar: React.FC<RestTimerBarProps> = ({
     totalSeconds > 0 ? Math.max(0, Math.min(100, (remainingSeconds / totalSeconds) * 100)) : 0;
 
   return (
-    <div className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-lg z-40">
+    <div className="absolute bottom-[calc(4.25rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-lg z-40">
       <div
         className={`rounded-2xl border shadow-2xl backdrop-blur-md p-3 transition-all ${
           justFinished
